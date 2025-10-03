@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class TestManager : MonoBehaviour {
     private void Awake() {
-        int playerNum = 2;
+        int playerNum = 5;
         GameFactory gameFactory = new GameFactory();
-        gameFactory.makeTestGame(playerNum, 1500);
+        gameFactory.makeTestGame(playerNum, 10);
         GameState.game = gameFactory.GameStateInfo;
         GameDataUpdater gameDataUpdater = new GameDataUpdater(gameFactory.GamePlayer);
     }

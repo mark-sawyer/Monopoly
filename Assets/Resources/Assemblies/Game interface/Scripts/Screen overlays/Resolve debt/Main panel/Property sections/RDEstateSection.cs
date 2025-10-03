@@ -13,10 +13,8 @@ public class RDEstateSection : MonoBehaviour {
     [SerializeField] private Transform squarePanelTransform;
     [SerializeField] private Transform buttonColourPanelTransform;
     #endregion
-    #region Updating visuals
     [SerializeField] private RDSellOrMortgageBuildingButton sellOrMortgageBuildingMono;
     [SerializeField] private BuildingIcons buildingIcons;
-    #endregion
 
 
 

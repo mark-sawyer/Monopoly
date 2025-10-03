@@ -20,16 +20,15 @@ public class RDOtherPropertySection : MonoBehaviour {
 
     #region public
     public PropertyInfo PropertyInfo => (PropertyInfo)propertySO;
+    public PlayerInfo Debtor { get; set; }
     public void buttonClicked() {
-        PlayerInfo turnPlayer = GameState.game.TurnPlayer;
-
         DataEventHub.Instance.call_PropertyMortgaged(PropertyInfo);
-        DataUIPipelineEventHub.Instance.call_MoneyRaisedForDebt(GameState.game.TurnPlayer, PropertyInfo.MortgageValue);
+        DataUIPipelineEventHub.Instance.call_MoneyRaisedForDebt(Debtor, PropertyInfo.MortgageValue);
         ResolveDebtEventHub.Instance.call_ResolveDebtVisualRefresh();
     }
     public void refreshVisual() {
         bool propertyMortgaged = PropertyInfo.IsMortgaged;
-        bool debtPaid = GameState.game.TurnPlayer.DebtInfo == null;
+        bool debtPaid = Debtor.DebtInfo == null;
 
         mortgagedLabel.SetActive(propertyMortgaged);
         button.interactable = !propertyMortgaged && !debtPaid;

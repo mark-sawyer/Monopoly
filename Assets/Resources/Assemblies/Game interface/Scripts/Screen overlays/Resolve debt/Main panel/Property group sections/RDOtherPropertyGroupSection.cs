@@ -38,6 +38,7 @@ public class RDOtherPropertyGroupSection : MonoBehaviour {
             PropertyInfo propertyInfo = otherPropertySection.PropertyInfo;
             if (debtor.ownsProperty(propertyInfo)) {
                 otherPropertySection.gameObject.SetActive(true);
+                otherPropertySection.Debtor = debtor;
                 otherPropertySection.refreshVisual();
             }
             else {
