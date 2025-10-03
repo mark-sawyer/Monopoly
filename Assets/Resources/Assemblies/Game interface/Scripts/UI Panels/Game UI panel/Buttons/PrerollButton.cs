@@ -77,7 +77,9 @@ public class PrerollButton : MonoBehaviour {
     private void turnOffWhileLeavingJail() {
         button.interactable = false;
         bool turnPlayerIncurredJailDebt = GameState.game.TurnPlayer.ToMoveAfterJailDebtResolving;
-        if (!turnPlayerIncurredJailDebt) {
+        bool turnPlayerLeftJailViaDoubles = GameState.game.DiceInfo.RolledDoubles;
+        bool leftJailViaCardOrPayFifty = !turnPlayerIncurredJailDebt && !turnPlayerLeftJailViaDoubles;
+        if (leftJailViaCardOrPayFifty) {
             WaitFrames.Instance.beforeAction(
                 FrameConstants.WAIT_FOR_LEAVING_JAIL,
                 () => button.interactable = Interactable
