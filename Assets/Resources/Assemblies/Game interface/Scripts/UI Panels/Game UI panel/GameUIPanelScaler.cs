@@ -9,6 +9,14 @@ public class GameUIPanelScaler : MonoBehaviour {
 
     #region MonoBehaviour
     private void Start() {
+        resizePanel();
+    }
+    #endregion
+
+
+
+    #region public
+    public void resizePanel() {
         Rect panelRect = ((RectTransform)transform).rect;
         Rect canvasRect = ((RectTransform)transform.parent).rect;
 

@@ -33,24 +33,6 @@ public class PlayerPanelManager : MonoBehaviour {
                 rt.anchoredPosition = new Vector3(0f, yPos);
             }
         }
-        void scalePanels() {
-            Rect panelRect = ((RectTransform)transform.GetChild(0)).rect;
-            Rect canvasRect = ((RectTransform)transform.parent).rect;
-
-            float panelsHeight = (panelRect.height + GAP) * GameState.game.NumberOfPlayers + GAP;
-            float panelsWidth = panelRect.width + (2 * GAP);
-
-            float maxHeightForPlayerPanels = canvasRect.height;
-            float maxWidthForPlayerPanels = (canvasRect.width - canvasRect.height) / 2f;
-
-            float scaleForHeight = maxHeightForPlayerPanels / panelsHeight;
-            float scaleForWidth = maxWidthForPlayerPanels / panelsWidth;
-
-            float heightIfScaledForWidth = panelsHeight * scaleForWidth;
-            float scaleUsed = heightIfScaledForWidth <= canvasRect.height ? scaleForWidth : scaleForHeight;
-
-            transform.localScale = new Vector3(scaleUsed, scaleUsed, scaleUsed);
-        }
         void setupPanels() {
             IEnumerable<PlayerInfo> players = GameState.game.PlayerInfos;
             int i = 0;
@@ -129,6 +111,24 @@ public class PlayerPanelManager : MonoBehaviour {
             playersToUpdate.Add(playerInfo);
         }
         return playersToUpdate.ToArray();
+    }
+    public void scalePanels() {
+        Rect panelRect = ((RectTransform)transform.GetChild(0)).rect;
+        Rect canvasRect = ((RectTransform)transform.parent).rect;
+
+        float panelsHeight = (panelRect.height + GAP) * GameState.game.NumberOfPlayers + GAP;
+        float panelsWidth = panelRect.width + (2 * GAP);
+
+        float maxHeightForPlayerPanels = canvasRect.height;
+        float maxWidthForPlayerPanels = (canvasRect.width - canvasRect.height) / 2f;
+
+        float scaleForHeight = maxHeightForPlayerPanels / panelsHeight;
+        float scaleForWidth = maxWidthForPlayerPanels / panelsWidth;
+
+        float heightIfScaledForWidth = panelsHeight * scaleForWidth;
+        float scaleUsed = heightIfScaledForWidth <= canvasRect.height ? scaleForWidth : scaleForHeight;
+
+        transform.localScale = new Vector3(scaleUsed, scaleUsed, scaleUsed);
     }
     #endregion
 

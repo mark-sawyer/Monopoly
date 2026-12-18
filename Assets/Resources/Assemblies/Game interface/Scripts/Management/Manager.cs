@@ -47,6 +47,11 @@ public class Manager : MonoBehaviour {
         if (Input.GetKeyDown(KeyCode.Escape)) {
             UIEventHub.Instance.call_EscapeClicked();
         }
+        else if (Input.GetKeyDown(KeyCode.BackQuote)) {
+            if (!playerUI.activeSelf) return;
+            gameUI.GetComponent<GameUIPanelScaler>().resizePanel();
+            playerUI.GetComponent<PlayerPanelManager>().scalePanels();
+        }
     }
     #endregion
 
