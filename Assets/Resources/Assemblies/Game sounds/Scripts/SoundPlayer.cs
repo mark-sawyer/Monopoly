@@ -7,40 +7,42 @@ public class SoundPlayer : MonoBehaviour {
     #region RandomAudioClips
     [SerializeField] private RandomAudioClip diceSounds;
     [SerializeField] private RandomAudioClip paperSounds;
-    [SerializeField] private RandomAudioClip wailSounds;
+    #endregion
+    #region WillHannahSounds
+    [SerializeField] private WillHannahSound cardDrawn;
+    [SerializeField] private WillHannahSound correct;
+    [SerializeField] private WillHannahSound dub;
+    [SerializeField] private WillHannahSound dunDuuuuuuun;
+    [SerializeField] private WillHannahSound flourish;
+    [SerializeField] private WillHannahSound incorrect;
+    [SerializeField] private WillHannahSound otherChime;
+    [SerializeField] private WillHannahSound mupMooo;
+    [SerializeField] private WillHannahSound questionChime;
+    [SerializeField] private WillHannahSound tradeChime;
+    [SerializeField] private WillHannahSound uhOh;
     #endregion
     #region AudioClips
-    [SerializeField] private AudioClip questionChime;
-    [SerializeField] private AudioClip tradeChime;
-    [SerializeField] private AudioClip otherChime;
+    [SerializeField] private AudioClip applause;
+    [SerializeField] private AudioClip brickLaying;
     [SerializeField] private AudioClip buttonDown;
     [SerializeField] private AudioClip buttonUp;
-    [SerializeField] private AudioClip cardDrawn;
     [SerializeField] private AudioClip cardDrop;
-    [SerializeField] private AudioClip correct;
-    [SerializeField] private AudioClip incorrect;
-    [SerializeField] private AudioClip moneyChing;
-    [SerializeField] private AudioClip mupMooo;
-    [SerializeField] private AudioClip pop;
-    [SerializeField] private AudioClip uhOh;
-    [SerializeField] private AudioClip whistle;
-    [SerializeField] private AudioClip dunDuuuuuuun;
-    [SerializeField] private AudioClip punch;
-    [SerializeField] private AudioClip put;
-    [SerializeField] private AudioClip take;
-    [SerializeField] private AudioClip swoop;
-    [SerializeField] private AudioClip flourish;
-    [SerializeField] private AudioClip[] risingBoms;
-    [SerializeField] private AudioClip brickLaying;
-    [SerializeField] private AudioClip dub;
-    [SerializeField] private AudioClip unlockAndSqueak;
-    [SerializeField] private AudioClip tinyPut;
-    [SerializeField] private AudioClip wipe;
     [SerializeField] private AudioClip congratulations;
-    [SerializeField] private AudioClip winner;
-    [SerializeField] private AudioClip applause;
     [SerializeField] private AudioClip ding;
     [SerializeField] private AudioClip dingDing;
+    [SerializeField] private AudioClip dramaticWail;
+    [SerializeField] private AudioClip moneyChing;
+    [SerializeField] private AudioClip pop;
+    [SerializeField] private AudioClip punch;
+    [SerializeField] private AudioClip put;
+    [SerializeField] private AudioClip[] risingBoms;
+    [SerializeField] private AudioClip take;
+    [SerializeField] private AudioClip tinyPut;
+    [SerializeField] private AudioClip swoop;
+    [SerializeField] private AudioClip unlockAndSqueak;
+    [SerializeField] private AudioClip whistle;
+    [SerializeField] private AudioClip winner;
+    [SerializeField] private AudioClip wipe;
     #endregion
 
 
@@ -74,36 +76,14 @@ public class SoundPlayer : MonoBehaviour {
 
 
     #region Sound effects
-    public void play_QuestionChime() => playSound(questionChime);
-    public void play_OtherChime() => playSound(otherChime);
-    public void play_TradeChime() => playSound(tradeChime);
-    public void play_DiceSound() => playSound(diceSounds.getRandom());
-    public void play_PaperSound() => playSound(paperSounds.getRandom());
-    public void play_DramaticWail() => playSound(wailSounds.getRandom());
-    public void play_ButtonDown() => playSound(buttonDown);
-    public void play_ButtonUp() => playSound(buttonUp);
-    public void play_CardDrawn() => playSound(cardDrawn);
-    public void play_CardDrop() => playSound(cardDrop);
-    public void play_CorrectSound() => playSound(correct);
-    public void play_IncorrectSound() => playSound(incorrect);
-    public void play_MoneyChing() => playSound(moneyChing);
-    public void play_MupMooo() => playSound(mupMooo);
-    public void play_Pop() => playSound(pop);
-    public void play_UhOh() => playSound(uhOh);
-    public void play_Whistle() => playSound(whistle);
-    public void play_DunDuuuuuuun() => playSound(dunDuuuuuuun);
-    public void play_Punch() => playSound(punch);
-    public void play_Put() => playSound(put);
-    public void play_Take() => playSound(take);
-    public void play_Swoop() => playSound(swoop);
-    public void play_Flourish() => playSound(flourish);
     public void play_Bom(int i) {
         playSound(risingBoms[i - 1]);
     }
     public void play_BrickLaying() => playSound(brickLaying);
-    public void play_Dub() => playSound(dub);
-    public void play_TinyPut() => playSound(tinyPut);
-    public void play_Wipe() => playSound(wipe);
+    public void play_ButtonDown() => playSound(buttonDown);
+    public void play_ButtonUp() => playSound(buttonUp);
+    public void play_CardDrawn() => playSound(cardDrawn.playCorrectSound());
+    public void play_CardDrop() => playSound(cardDrop);
     public void play_Congratulations(PlayerInfo playerInfo) {
         IEnumerator congratulationsSequence(AudioClip tokenSound, AudioClip colourSound) {
             yield return playSoundAndWait(applause);
@@ -119,12 +99,34 @@ public class SoundPlayer : MonoBehaviour {
         AudioClip colourSound = TokenSoundDictionary.Instance.getColourSound(colour);
         StartCoroutine(congratulationsSequence(tokenSound, colourSound));
     }
+    public void play_CorrectSound() => playSound(correct.playCorrectSound());
+    public void play_DiceSound() => playSound(diceSounds.getRandom());
     public void play_DoublesDing(int doublesCount) {
         if (doublesCount == 1) playSound(ding);
         else if (doublesCount == 2) playSound(dingDing);
         else throw new System.Exception("Doubles count should only be one or two for ding sounds.");
     }
+    public void play_DramaticWail() => playSound(dramaticWail);
+    public void play_Dub() => playSound(dub.playCorrectSound());
+    public void play_DunDuuuuuuun() => playSound(dunDuuuuuuun.playCorrectSound());
+    public void play_Flourish() => playSound(flourish.playCorrectSound());
+    public void play_IncorrectSound() => playSound(incorrect.playCorrectSound());
+    public void play_MoneyChing() => playSound(moneyChing);
+    public void play_MupMooo() => playSound(mupMooo.playCorrectSound());
+    public void play_OtherChime() => playSound(otherChime.playCorrectSound());
+    public void play_PaperSound() => playSound(paperSounds.getRandom());
+    public void play_Pop() => playSound(pop);
+    public void play_Punch() => playSound(punch);
+    public void play_Put() => playSound(put);
+    public void play_QuestionChime() => playSound(questionChime.playCorrectSound());
+    public void play_Swoop() => playSound(swoop);
+    public void play_Take() => playSound(take);
+    public void play_TinyPut() => playSound(tinyPut);
+    public void play_TradeChime() => playSound(tradeChime.playCorrectSound());
+    public void play_UhOh() => playSound(uhOh.playCorrectSound());
     public void play_UnlockAndSqueak() => playSound(unlockAndSqueak);
+    public void play_Whistle() => playSound(whistle);
+    public void play_Wipe() => playSound(wipe);
     #endregion
 
 
